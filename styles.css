@@ -16,19 +16,106 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Source Sans 3", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Типографика: смартфон (база) */
+  --fs-body: 1rem;
+  --fs-h1: 2rem;
+  --fs-h2: 1.65rem;
+  --fs-h3: 1.2rem;
+  --fs-logo: 1.05rem;
+  --fs-nav-cta: 0.82rem;
+  --fs-btn: 0.9rem;
+  --fs-hero-role: 0.98rem;
+  --fs-lead: 1.15rem;
+  --fs-meta: 0.88rem;
+  --fs-card-sub: 0.88rem;
+  --fs-promo: 0.98rem;
+  --fs-promo-note: 0.68rem;
+  --fs-about-h3: 1.05rem;
+  --fs-step-num: 1rem;
+  --fs-testimonial-decor: 1.85rem;
+  --fs-review-disclaimer: 0.88rem;
+  --fs-faq-body: 0.88rem;
+  --fs-cta-tagline: 1.1rem;
+  --fs-footer: 0.82rem;
+  --fs-why-num: 0.82rem;
+  --section-y: 2.75rem;
+  --hero-padding-top: 6rem;
+  --hero-padding-bottom: 3rem;
+  --container-px: 1rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    /* Планшет / небольшой экран */
+    --fs-body: 1.05rem;
+    --fs-h1: 2.45rem;
+    --fs-h2: 2rem;
+    --fs-h3: 1.32rem;
+    --fs-logo: 1.1rem;
+    --fs-nav-cta: 0.88rem;
+    --fs-btn: 0.98rem;
+    --fs-hero-role: 1.05rem;
+    --fs-lead: 1.28rem;
+    --fs-meta: 0.95rem;
+    --fs-card-sub: 0.92rem;
+    --fs-promo: 1.05rem;
+    --fs-promo-note: 0.72rem;
+    --fs-about-h3: 1.12rem;
+    --fs-step-num: 1.08rem;
+    --fs-testimonial-decor: 2.2rem;
+    --fs-review-disclaimer: 0.92rem;
+    --fs-faq-body: 0.93rem;
+    --fs-cta-tagline: 1.25rem;
+    --fs-footer: 0.88rem;
+    --fs-why-num: 0.86rem;
+    --section-y: 3.5rem;
+    --hero-padding-top: 6.75rem;
+    --hero-padding-bottom: 3.5rem;
+    --container-px: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    /* Лэптоп и шире */
+    --fs-h1: 3.25rem;
+    --fs-h2: 2.35rem;
+    --fs-h3: 1.45rem;
+    --fs-logo: 1.15rem;
+    --fs-nav-cta: 0.9rem;
+    --fs-btn: 1rem;
+    --fs-hero-role: 1.1rem;
+    --fs-lead: 1.35rem;
+    --fs-meta: 0.98rem;
+    --fs-card-sub: 0.95rem;
+    --fs-promo: 1.1rem;
+    --fs-promo-note: 0.75rem;
+    --fs-about-h3: 1.2rem;
+    --fs-step-num: 1.15rem;
+    --fs-testimonial-decor: 2.5rem;
+    --fs-review-disclaimer: 0.95rem;
+    --fs-faq-body: 0.98rem;
+    --fs-cta-tagline: 1.35rem;
+    --fs-footer: 0.9rem;
+    --fs-why-num: 0.9rem;
+    --section-y: 4rem;
+    --hero-padding-top: 7.5rem;
+    --hero-padding-bottom: 4rem;
+    --container-px: 1.5rem;
+  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
-  font-size: 150%;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 1.05rem;
+  font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--text);
   background: var(--cream);
@@ -59,8 +146,10 @@ a { color: var(--terracotta); }
 a:hover { color: var(--terracotta-hover); }
 
 .container {
-  width: min(1100px, 92vw);
+  width: 100%;
+  max-width: 1100px;
   margin-inline: auto;
+  padding-inline: var(--container-px);
 }
 
 .mt-md { margin-top: 1rem; }
@@ -92,12 +181,12 @@ header.site-header.scrolled { box-shadow: var(--shadow); }
 .logo-text {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 1.15rem;
+  font-size: var(--fs-logo);
   color: var(--text);
 }
 
 .nav-cta {
-  font-size: 0.9rem;
+  font-size: var(--fs-nav-cta);
   font-weight: 600;
   text-decoration: none;
   padding: 0.55rem 1.1rem;
@@ -120,7 +209,7 @@ header.site-header.scrolled { box-shadow: var(--shadow); }
   gap: 0.5rem;
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: var(--fs-btn);
   padding: 0.95rem 1.75rem;
   border: none;
   border-radius: 999px;
@@ -159,7 +248,7 @@ header.site-header.scrolled { box-shadow: var(--shadow); }
 
 /* Hero */
 .hero {
-  padding: 7.5rem 0 4rem;
+  padding: var(--hero-padding-top) 0 var(--hero-padding-bottom);
   background: linear-gradient(165deg, var(--cream) 0%, var(--cream-deep) 45%, var(--sky-soft) 100%);
   overflow: hidden;
 }
@@ -171,8 +260,8 @@ header.site-header.scrolled { box-shadow: var(--shadow); }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
+  grid-template-columns: 1fr;
+  gap: 2rem;
   align-items: center;
   animation: heroIn 0.85s var(--ease-out) forwards;
 }
@@ -181,13 +270,18 @@ header.site-header.scrolled { box-shadow: var(--shadow); }
   .hero-grid { animation: none; opacity: 1; transform: none; }
 }
 
-@media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+
+  .hero-visual { order: 0; }
 }
 
 .hero-copy h1 {
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 6.75vw, 3.25rem);
+  font-size: var(--fs-h1);
   font-weight: 700;
   line-height: 1.15;
   margin: 0 0 0.5rem;
@@ -195,14 +289,14 @@ header.site-header.scrolled { box-shadow: var(--shadow); }
 }
 
 .hero-role {
-  font-size: 1.1rem;
+  font-size: var(--fs-hero-role);
   color: var(--text-muted);
   margin-bottom: 1.25rem;
 }
 
 .hero-copy .lead {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: var(--fs-lead);
   font-style: italic;
   color: var(--text);
   margin: 0 0 1rem;
@@ -210,7 +304,7 @@ header.site-header.scrolled { box-shadow: var(--shadow); }
 }
 
 .hero-copy .meta {
-  font-size: 0.98rem;
+  font-size: var(--fs-meta);
   color: var(--text-muted);
   margin: 0 0 1.75rem;
   font-style: italic;
@@ -218,6 +312,7 @@ header.site-header.scrolled { box-shadow: var(--shadow); }
 
 .hero-visual {
   position: relative;
+  order: -1;
   animation: heroFloat 8s ease-in-out infinite;
 }
 
@@ -248,7 +343,7 @@ header.site-header.scrolled { box-shadow: var(--shadow); }
 }
 
 /* Sections */
-section { padding: 4rem 0; }
+section { padding: var(--section-y) 0; }
 
 .section-alt {
   background: linear-gradient(180deg, var(--paper) 0%, var(--cream) 100%);
@@ -256,7 +351,7 @@ section { padding: 4rem 0; }
 
 h2 {
   font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 4.5vw, 2.35rem);
+  font-size: var(--fs-h2);
   font-weight: 700;
   margin: 0 0 1.5rem;
   color: var(--text);
@@ -264,7 +359,7 @@ h2 {
 
 h3 {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: var(--fs-h3);
   font-weight: 600;
   margin: 0 0 0.75rem;
 }
@@ -310,8 +405,8 @@ blockquote.quote-card {
 
 .quote-card svg.heart-icon {
   flex-shrink: 0;
-  width: 33px;
-  height: 33px;
+  width: 22px;
+  height: 22px;
   margin-top: 0.2rem;
   color: var(--terracotta);
 }
@@ -349,7 +444,7 @@ ul.clean li { margin-bottom: 0.5rem; }
 }
 
 .card .sub {
-  font-size: 0.95rem;
+  font-size: var(--fs-card-sub);
   color: var(--text-muted);
   font-style: italic;
   margin-bottom: 1rem;
@@ -399,7 +494,7 @@ ul.clean li { margin-bottom: 0.5rem; }
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-why-num);
   flex-shrink: 0;
 }
 
@@ -414,13 +509,13 @@ ul.clean li { margin-bottom: 0.5rem; }
 
 .promo p {
   margin: 0 0 1.5rem;
-  font-size: 1.1rem;
+  font-size: var(--fs-promo);
   line-height: 1.55;
 }
 
 .promo .promo-note {
   margin: -0.75rem 0 1.25rem;
-  font-size: 0.75rem;
+  font-size: var(--fs-promo-note);
   line-height: 1.35;
   opacity: 0.78;
 }
@@ -458,7 +553,7 @@ ul.clean li { margin-bottom: 0.5rem; }
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.2rem;
+  font-size: var(--fs-about-h3);
 }
 
 .about-block ul { margin: 0.5rem 0 0; padding-left: 1.1rem; }
@@ -491,7 +586,7 @@ ul.clean li { margin-bottom: 0.5rem; }
   justify-content: center;
   font-weight: 700;
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: var(--fs-step-num);
   color: var(--text);
 }
 
@@ -516,7 +611,7 @@ ul.clean li { margin-bottom: 0.5rem; }
   left: 1rem;
   top: 0.5rem;
   font-family: var(--font-serif);
-  font-size: 2.5rem;
+  font-size: var(--fs-testimonial-decor);
   line-height: 1;
   color: var(--sky);
   opacity: 0.7;
@@ -524,7 +619,7 @@ ul.clean li { margin-bottom: 0.5rem; }
 
 .reviews-disclaimer {
   margin-top: 1.25rem;
-  font-size: 0.95rem;
+  font-size: var(--fs-review-disclaimer);
   color: var(--text-muted);
   font-style: italic;
 }
@@ -568,7 +663,7 @@ details.faq[open] summary::after { transform: rotate(-135deg); }
 details.faq .faq-body {
   padding: 0 1.25rem 1.15rem;
   color: var(--text-muted);
-  font-size: 0.98rem;
+  font-size: var(--fs-faq-body);
 }
 
 details.faq .faq-body a { font-weight: 500; }
@@ -585,7 +680,7 @@ details.faq .faq-body a { font-weight: 500; }
 
 .cta-tagline {
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: var(--fs-cta-tagline);
   font-style: italic;
   margin: 0 0 1.5rem;
   color: var(--text);
@@ -594,6 +689,6 @@ details.faq .faq-body a { font-weight: 500; }
 footer {
   padding: 2rem 0 3rem;
   text-align: center;
-  font-size: 0.9rem;
+  font-size: var(--fs-footer);
   color: var(--text-muted);
 }
